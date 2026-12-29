@@ -16,6 +16,51 @@
     </form>
   </section>
 
+  {% if is_authenticated %}
+  <section class="card notes-card">
+    {% if notes_available %}
+    <p class="eyebrow">Your notes</p>
+    <h2>Notes are ready</h2>
+    <p class="intro">Upload another file to replace your current notes, or delete them.</p>
+    {% else %}
+    <p class="eyebrow">Get started</p>
+    <h2>Upload your notes</h2>
+    <p class="intro">Add a plain-text file to start asking questions. Only your account can search these notes.</p>
+    {% endif %}
+    <form method="post" action="/notes/upload" enctype="multipart/form-data" data-disable-on-submit>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label for="notes-file">Text file (.txt, up to 1 MiB)</label>
+      <input id="notes-file" type="file" name="file" accept=".txt,text/plain" required>
+      <div class="notes-actions">
+        <button type="submit" data-submitting-text="Indexing your notes…">
+          {{ "Replace notes" if notes_available else "Upload notes" }}
+        </button>
+      </div>
+    </form>
+    {% if notes_available %}
+    <form method="post" action="/notes/delete">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button class="button-secondary" type="submit">Delete my notes</button>
+    </form>
+    {% endif %}
+    <p class="privacy-notice">
+      Your uploaded text and each question are sent to Gemini to generate answers.
+      Do not upload private or sensitive data.
+    </p>
+  </section>
+  {% else %}
+  <section class="card">
+    <h2>Use your own notes</h2>
+    <p class="intro">Log in to upload a private notes file and ask questions about it.</p>
+  </section>
+  {% endif %}
+
+  {% if notice %}
+  <section class="card success-card" role="status">
+    <p>{{ notice }}</p>
+  </section>
+  {% endif %}
+
   {% if error %}
   <section class="card error-card" role="alert">
     <p>{{ error }}</p>

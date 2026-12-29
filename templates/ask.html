@@ -3,34 +3,53 @@
 {% block title %}Ask your notes{% endblock %}
 
 {% block content %}
-<h1>Ask your notes</h1>
-<form method="post" action="/ask">
-  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-  <label for="question">Question</label>
-  <textarea id="question" name="question" maxlength="500" required>{{ question }}</textarea>
-  <button type="submit">Ask</button>
-</form>
+<div class="stack">
+  <section class="card">
+    <p class="eyebrow">Your personal knowledge base</p>
+    <h1>Ask your notes</h1>
+    <p class="intro">Get an answer grounded in your notes, with helpful context when you need it.</p>
+    <form method="post" action="/ask" data-disable-on-submit>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label for="question">What would you like to know?</label>
+      <textarea id="question" name="question" maxlength="500" required>{{ question }}</textarea>
+      <button type="submit" data-submitting-text="Finding an answer…">Ask</button>
+    </form>
+  </section>
 
-{% if error %}
-<p role="alert">{{ error }}</p>
-{% endif %}
+  {% if error %}
+  <section class="card error-card" role="alert">
+    <p>{{ error }}</p>
+  </section>
+  {% endif %}
 
-{% if answer is not none %}
-<section>
-  <h2>Answer</h2>
-  <p>{{ answer }}</p>
-</section>
-{% endif %}
+  {% if answer is not none %}
+  {% set answer_parts = answer.split('General knowledge:', 1) %}
+  {% set notes_parts = answer_parts[0].split('From your notes:', 1) %}
+  <section class="card answer-card">
+    <p class="eyebrow">From your notes</p>
+    <h2>Notes-based answer</h2>
+    <p>{{ notes_parts[1] if notes_parts|length > 1 else answer_parts[0] }}</p>
+  </section>
+  <section class="card answer-card general-card">
+    <p class="eyebrow">General knowledge</p>
+    <h2>More context</h2>
+    <p>{{ answer_parts[1] if answer_parts|length > 1 else "No additional context was returned." }}</p>
+  </section>
+  {% endif %}
 
-{% if matches %}
-<section>
-  <h2>Closest paragraphs</h2>
+  {% if matches %}
+  <details class="card retrieval-card">
+    <summary>
+      <span>Retrieved paragraphs</span>
+      <span class="retrieval-hint">{{ matches|length }} matching {{ "paragraph" if matches|length == 1 else "paragraphs" }}</span>
+    </summary>
   {% for paragraph, distance in matches %}
-  <article>
-    <p>Distance: {{ "%.4f"|format(distance) }}</p>
-    <p>{{ paragraph }}</p>
-  </article>
+    <article class="retrieved-item">
+      <span class="distance">Distance: {{ "%.4f"|format(distance) }}</span>
+      <p>{{ paragraph }}</p>
+    </article>
   {% endfor %}
-</section>
-{% endif %}
+  </details>
+  {% endif %}
+</div>
 {% endblock %}

@@ -1,0 +1,22 @@
+Flask is a lightweight Python web framework. A route connects a URL to a Python function.
+ 
+A virtual environment keeps each project's packages separate, so versions do not clash between projects.
+ 
+The GET method is used to read data. The POST method is used to send data, such as submitting a form.
+ 
+Passwords should never be stored as plain text. Store a salted hash and compare against it at login.
+ 
+SQL injection happens when user input is pasted into a query. Parameterized queries prevent it.
+ 
+A CSRF token stops other websites from submitting forms on behalf of a logged-in user.
+ 
+A primary key uniquely identifies each row in a table. A foreign key links one table to another.
+ 
+An embedding is a list of numbers that represents the meaning of a piece of text.
+ 
+A vector database stores embeddings and finds the ones closest to a question.
+ 
+RAG stands for Retrieval-Augmented Generation. It first finds relevant text, then asks a language model to answer using it.
+ 
+Chunking means splitting long documents into smaller pieces so that search returns focused results.
+ 

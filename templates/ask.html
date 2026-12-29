@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Ask your notes{% endblock %}
+
+{% block content %}
+<h1>Ask your notes</h1>
+<form method="post" action="/ask">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label for="question">Question</label>
+  <textarea id="question" name="question" maxlength="500" required>{{ question }}</textarea>
+  <button type="submit">Ask</button>
+</form>
+
+{% if error %}
+<p role="alert">{{ error }}</p>
+{% endif %}
+
+{% if answer is not none %}
+<section>
+  <h2>Answer</h2>
+  <p>{{ answer }}</p>
+</section>
+{% endif %}
+
+{% if matches %}
+<section>
+  <h2>Closest paragraphs</h2>
+  {% for paragraph, distance in matches %}
+  <article>
+    <p>Distance: {{ "%.4f"|format(distance) }}</p>
+    <p>{{ paragraph }}</p>
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Notes RAG{% endblock %}</title>
+  </head>
+  <body>
+    <nav>
+      <a href="/">Ask your notes</a>
+      {% if username %}
+      <span>Signed in as {{ username }}</span>
+      <form method="post" action="/logout">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit">Log out</button>
+      </form>
+      {% else %}
+      <a href="/signup">Sign up</a>
+      <a href="/login">Log in</a>
+      {% endif %}
+    </nav>
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>

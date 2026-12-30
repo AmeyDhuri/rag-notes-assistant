@@ -3,3 +3,4 @@ myvenv/
 chroma_db/
 __pycache__/
 *.db
+chroma/

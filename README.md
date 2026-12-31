@@ -6,6 +6,20 @@ Upload a notes file, ask a question, and see the answer alongside the paragraphs
 
 ---
 
+## Project Demo
+
+https://github.com/user-attachments/assets/8de79987-0dc1-43f7-a068-d405b05c61a5
+
+
+The demo shows:
+
+1. Signing up and uploading a notes file
+2. Asking a question and viewing the retrieved paragraphs
+3. A question the notes don't cover
+4. A second user who can't access the first user's notes
+
+---
+
 ## Why this project
 
 A language model on its own doesn't know what is in your notes. This project retrieves the closest paragraphs first and passes them to Gemini with the question. The answer is split into **From your notes** and **General knowledge**, so you can tell where the information came from.
